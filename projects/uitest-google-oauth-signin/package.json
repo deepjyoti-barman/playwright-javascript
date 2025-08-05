@@ -1,0 +1,32 @@
+{
+  "name": "uitest-google-oauth-signin",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "test:report": "playwright show-report",
+    "setup:auto": "node tests/auto-auth-setup.js",
+    "setup:auto:headless": "HEADLESS=true node tests/auto-auth-setup.js",
+    "setup:auto:headed": "HEADLESS=false node tests/auto-auth-setup.js",
+    "setup:manual": "node tests/manual-auth-setup.js",
+    "test:auth": "playwright test tests/authenticated.spec.js --config=playwright-auth.config.js",
+    "test:auth:headed": "playwright test tests/authenticated.spec.js --config=playwright-auth.config.js --headed",
+    "test:auth:one": "playwright test tests/authenticated.spec.js --config=playwright-auth.config.js --workers=1",
+    "test:auth:one:headed": "playwright test tests/authenticated.spec.js --config=playwright-auth.config.js --workers=1 --headed"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "automation"
+  ],
+  "author": "Deepjyoti Barman",
+  "license": "ISC",
+  "type": "commonjs",
+  "description": "Basic Playwright JavaScript testing setup for Google OAuth Sign-in",
+  "devDependencies": {
+    "@playwright/test": "^1.54.2"
+  }
+}
